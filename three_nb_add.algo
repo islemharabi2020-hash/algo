@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentence Analyzer Algorithm</title>
+</head>
+<body>
+    <h2>Sentence Analyzer Algorithm</h2>
+    <pre>
+ALGORITHM sentence_analyzer
+VAR
+    c : CHAR           // to store each character
+    length : INTEGER := 0   // counter for sentence length
+    words : INTEGER := 0    // counter for number of words
+    vowels : INTEGER := 0   // counter for number of vowels
+BEGIN
+    // Read the first character
+    Read(c)
+    
+    // Loop until we reach the period
+    WHILE (c <> '.') DO
+        length := length + 1  // count characters
+        
+        // Check for vowels
+        IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u'
+            OR c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U') THEN
+            vowels := vowels + 1
+        END_IF
+        
+        // Count words (spaces)
+        IF (c = ' ') THEN
+            words := words + 1
+        END_IF
+        
+        // Read next character
+        Read(c)
+    END_WHILE
+    
+    // Add last word (words = spaces + 1)
+    words := words + 1
+    
+    // Display results
+    Write("Length of sentence: ", length)
+    Write("Number of words: ", words)
+    Write("Number of vowels: ", vowels)
+END
+    </pre>
+</body>
+</html>
